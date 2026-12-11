@@ -1,0 +1,26 @@
+mode	before	input	expected
+general		嗯 我今天要去 Gmail 寄信	我今天要去 Gmail 寄信。
+general		我用Gmail寄了3封信	我用 Gmail 寄了 3 封信。
+general		你明天有空嗎	你明天有空嗎？
+general		今天很好，我們去吃飯。	今天很好，我們去吃飯。
+general		你 好	你好。
+general	我愛吃	Apple派	 Apple 派。
+general		今天要買 第一 牛奶 第二 雞蛋 第三 麵包	今天要買：\n1. 牛奶\n2. 雞蛋\n3. 麵包
+general		第一次去日本	第一次去日本。
+emailBody		王經理您好	王經理您好，\n\n
+emailBody	王經理您好，\n\n	附件是這週的報告 請查收	附件是這週的報告請查收。
+emailBody	請查收。	此致	\n\n此致\n
+emailBody	請查收。\n\n此致\n	小明	小明
+emailSubject		關於下週會議的安排。	關於下週會議的安排
+emailSubject		Q3 報告 嗯 更新	Q3 報告更新
+off		嗯 你好	嗯 你好
+general	好	嗯	
+general		今天，天氣很好	今天，天氣很好。
+general		I will send it tomorrow	I will send it tomorrow.
+emailBody		Hi Tom	Hi Tom,\n\n
+emailBody	如下：\n	第一 報價 第二 交期	1. 報價\n2. 交期
+emailBody	如下：	第一 報價 第二 交期	\n1. 報價\n2. 交期
+general		我覺得 呃 這樣不錯	我覺得這樣不錯。
+emailBody	你好，\n\n謝謝你的來信。	我會在週五前回覆	我會在週五前回覆。
+emailBody	內容。	Best regards	\n\nBest regards,\n
+general		第一 買菜 第三 煮飯	第一買菜第三煮飯。
