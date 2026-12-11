@@ -21,6 +21,9 @@ class TtsService {
     _tts.setSpeechRate(0.5); // 0.0 ~ 1.0，語速可依規格書「音量控制」延伸做語速控制
     _tts.setVolume(1.0);
     _tts.setPitch(1.0);
+    // 讓 speak() 的 Future 在「唸完」時才完成。
+    // 聽寫時要等朗讀結束才重新打開麥克風，避免把 App 自己的聲音辨識成文字。
+    _tts.awaitSpeakCompletion(true);
 
     _tts.setStartHandler(() {
       _isSpeaking = true;

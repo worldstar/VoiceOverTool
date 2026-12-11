@@ -2,6 +2,8 @@ package com.example.flutter_application_1
 
 import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import io.flutter.embedding.android.FlutterActivity
@@ -9,6 +11,9 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+
+    // 播放開始／停止／成功／錯誤的短音（earcon），給看不到畫面的使用者知道目前狀態
+    private var toneGenerator: ToneGenerator? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -31,6 +36,41 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, FEEDBACK_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "playEarcon" -> {
+                        playEarcon(call.argument<String>("type"))
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    private fun playEarcon(type: String?) {
+        val (tone, durationMs) = when (type) {
+            "start" -> ToneGenerator.TONE_PROP_BEEP to 120
+            "stop" -> ToneGenerator.TONE_PROP_BEEP2 to 250
+            "success" -> ToneGenerator.TONE_PROP_ACK to 200
+            "error" -> ToneGenerator.TONE_PROP_NACK to 300
+            else -> return
+        }
+        try {
+            val generator = toneGenerator
+                ?: ToneGenerator(AudioManager.STREAM_MUSIC, EARCON_VOLUME).also { toneGenerator = it }
+            generator.startTone(tone, durationMs)
+        } catch (e: RuntimeException) {
+            // 部分裝置在音訊資源被佔用時會建立失敗，略過短音即可
+            toneGenerator = null
+        }
+    }
+
+    override fun onDestroy() {
+        toneGenerator?.release()
+        toneGenerator = null
+        super.onDestroy()
     }
 
     /** 使用者是否已在系統設定裡啟用「語音輸入法」 */
@@ -47,5 +87,7 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val CHANNEL = "voice_keyboard"
+        private const val FEEDBACK_CHANNEL = "app_feedback"
+        private const val EARCON_VOLUME = 80 // 0 ~ 100
     }
 }
