@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 輸入法的設定檔。目前不需要額外設定，保留空的 input-method 即可。 -->
+<input-method xmlns:android="http://schemas.android.com/apk/res/android" />
